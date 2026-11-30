@@ -34,6 +34,7 @@ async function EditMeetingForm({ params }: { params: Params }) {
 
     return (
         <MeetingForm
+            key={JSON.stringify(meeting)}
             action={updateMeeting.bind(null, meetingId)}
             meeting={meeting}
             submitLabel="Save changes"

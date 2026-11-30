@@ -207,6 +207,7 @@ export async function updateMeeting(
 
     revalidatePath('/meetings');
     revalidatePath(`/meetings/${meetingId}`);
+    revalidatePath(`/meetings/${meetingId}/edit`);
     redirect('/meetings');
 }
 
