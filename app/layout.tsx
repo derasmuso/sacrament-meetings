@@ -11,9 +11,27 @@ const roboto = Roboto({
 
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  title: 'Sacrament Meetings | Lakeview 9th Ward',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Sacrament Meetings | Lakeview 9th Ward',
+    template: '%s | Lakeview 9th Ward',
+  },
   description: 'Sacrament meeting agendas for the Lakeview 9th Ward.',
+  openGraph: {
+    images: [
+      {
+        url: '/opengraph-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'The Orem Utah Temple',
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

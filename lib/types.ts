@@ -10,6 +10,13 @@ export interface Hymn {
     title: string;
 }
 
+export type User = {
+    id: string;
+    name: string;
+    email: string;
+    passwordHash: string;
+};
+
 export interface SpeakerItem {
     name: string;
     topic: string;

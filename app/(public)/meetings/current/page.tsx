@@ -7,7 +7,7 @@ import { currentSunday } from '@/lib/dates';
 import { getMeetingByDate } from '@/lib/meetings-db';
 
 export const metadata: Metadata = {
-    title: 'Current Meeting | Lakeview 9th Ward',
+    title: 'Current Meeting',
     description: "Redirects to this week's sacrament meeting agenda.",
 };
 

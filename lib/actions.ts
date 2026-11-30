@@ -10,6 +10,8 @@ import {
     updateMeeting as updateMeetingRecord,
     deleteMeeting as deleteMeetingRecord,
 } from '@/lib/meetings-db';
+import { AuthError } from 'next-auth';
+import { auth, signIn } from '@/auth';
 
 const requiredText = (label: string) =>
     z
@@ -137,7 +139,16 @@ function isDuplicateDate(error: unknown): boolean {
     return error instanceof NeonDbError && error.code === '23505';
 }
 
+async function requireSession() {
+    const session = await auth();
+    if (!session?.user) {
+        redirect('/login');
+    }
+    return session;
+}
+
 export async function createMeeting(prevState: State, formData: FormData): Promise<State> {
+    await requireSession();
     const parsed = MeetingFormSchema.safeParse(readMeetingForm(formData));
     if (!parsed.success) {
         return invalidForm(z.flattenError(parsed.error).fieldErrors, formData);
@@ -167,8 +178,8 @@ export async function updateMeeting(
     prevState: State,
     formData: FormData
 ): Promise<State> {
+    await requireSession();
     const meetingId = parseMeetingId(id);
-
     const parsed = MeetingFormSchema.safeParse(readMeetingForm(formData));
     if (!parsed.success) {
         return invalidForm(z.flattenError(parsed.error).fieldErrors, formData);
@@ -200,6 +211,7 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(id: number) {
+    await requireSession();
     const meetingId = parseMeetingId(id);
 
     try {
@@ -210,4 +222,21 @@ export async function deleteMeeting(id: number) {
     }
 
     revalidatePath('/meetings');
+}
+
+export async function authenticate(
+    prevState: string | undefined,
+    formData: FormData,
+): Promise<string | undefined> {
+    try {
+        await signIn('credentials', formData);
+    } catch (error) {
+        if (error instanceof AuthError) {
+            if (error.type === 'CredentialsSignin') {
+                return 'Invalid email or password.';
+            }
+            return 'Something went wrong. Please try again.';
+        }
+        throw error;
+    }
 }

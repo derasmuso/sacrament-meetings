@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import CurrentDate from './CurrentDate';
 import NavLinks, { NavList, type NavLink } from './NavLinks';
+import AuthStatus from './AuthStatus';
 
 const mainLinks: NavLink[] = [
     { href: '/', label: 'Home' },
@@ -16,6 +17,9 @@ export default function Header() {
                 </div>
                 <Suspense fallback={<NavList links={mainLinks} label="Main" pathname={null} />}>
                     <NavLinks links={mainLinks} label="Main" />
+                </Suspense>
+                <Suspense fallback={null}>
+                    <AuthStatus />
                 </Suspense>
             </div>
         </header>

@@ -8,7 +8,7 @@ import { updateMeeting } from '@/lib/actions';
 type Params = PageProps<'/meetings/[id]/edit'>['params'];
 
 export const metadata: Metadata = {
-    title: 'Edit Meeting | Lakeview 9th Ward',
+    title: 'Edit Meeting',
 };
 
 export default function EditMeetingPage({ params }: PageProps<'/meetings/[id]/edit'>) {

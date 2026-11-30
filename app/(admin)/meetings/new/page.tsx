@@ -3,7 +3,7 @@ import MeetingForm from '@/components/MeetingForm';
 import { createMeeting } from '@/lib/actions';
 
 export const metadata: Metadata = {
-    title: 'Create Meeting | Lakeview 9th Ward',
+    title: 'Create Meeting',
 };
 
 export default function NewMeetingPage() {

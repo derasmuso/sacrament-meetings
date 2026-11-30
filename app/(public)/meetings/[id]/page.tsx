@@ -1,26 +1,50 @@
 import { Suspense } from 'react';
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 import { notFound } from 'next/navigation';
 import { fetchMeeting } from '@/lib/api';
 import MeetingDetail from '@/components/MeetingDetail';
 import PrintButton from '@/components/PrintButton';
+import { meetingTypeLabels, formatMeetingDate } from '@/lib/format';
 
 type Params = PageProps<'/meetings/[id]'>['params'];
 
-// Per-meeting browser tab title
-export async function generateMetadata({
-    params,
-}: PageProps<'/meetings/[id]'>): Promise<Metadata> {
+// Per-meeting title, description, and link-preview (Open Graph) tags
+export async function generateMetadata(
+    { params }: PageProps<'/meetings/[id]'>,
+    parent: ResolvingMetadata,
+): Promise<Metadata> {
     const { id } = await params;
     const meeting = await fetchMeeting(id);
 
     if (!meeting) {
-        return { title: 'Meeting Not Found | Lakeview 9th Ward' };
+        return {
+            title: 'Meeting Not Found',
+            description: 'This sacrament meeting agenda could not be found.',
+            robots: { index: false },
+        };
     }
 
+    const typeLabel = meetingTypeLabels[meeting.meetingType];
+    const longDate = formatMeetingDate(meeting.date);
+    const title = `${typeLabel} - ${longDate}`;
+    const description = `Hymns, speakers, and program for the ${typeLabel.toLowerCase()} on ${longDate}.`;
+    const path = `/meetings/${meeting.id}`;
+    const parentImages = (await parent).openGraph?.images ?? [];
+
     return {
-        title: `${meeting.date} Meeting | Lakeview 9th Ward`,
-        description: `Sacrament meeting agenda for ${meeting.date}.`,
+        title,
+        description,
+        alternates: {
+            canonical: path,
+        },
+        openGraph: {
+            title,
+            description,
+            url: path,
+            siteName: 'Lakeview 9th Ward',
+            type: 'website',
+            images: parentImages,
+        },
     };
 }
 
@@ -62,3 +86,4 @@ function MeetingDetailSkeleton() {
         </div>
     );
 }
+

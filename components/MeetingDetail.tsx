@@ -1,25 +1,8 @@
 import type { SacramentMeeting, Hymn } from '@/lib/types';
+import { meetingTypeLabels, formatMeetingDate } from '@/lib/format';
 
 interface MeetingDetailProps {
     meeting: SacramentMeeting;
-}
-
-const meetingTypeLabels: Record<SacramentMeeting['meetingType'], string> = {
-    regular: 'Sacrament Meeting',
-    testimony: 'Fast and Testimony Meeting',
-    stake: 'Stake Conference',
-    general: 'General Conference',
-    special: 'Special Program',
-};
-
-function formatDate(isoDate: string): string {
-    return new Date(isoDate).toLocaleDateString('en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        timeZone: 'UTC',
-    });
 }
 
 function HymnLine({ label, hymn }: { label: string; hymn: Hymn }) {
@@ -51,7 +34,7 @@ export default function MeetingDetail({ meeting }: MeetingDetailProps) {
                     Lakeview 9th Ward
                 </p>
                 <h1 className="text-2xl font-bold">{meetingTypeLabels[meeting.meetingType]}</h1>
-                <p className="text-gray-600">{formatDate(meeting.date)}</p>
+                <p className="text-gray-600">{formatMeetingDate(meeting.date)}</p>
             </header>
 
             {/* Leadership */}

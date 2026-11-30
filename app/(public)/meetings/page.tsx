@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 
 export const metadata: Metadata = {
-    title: 'Meetings | Lakeview 9th Ward',
+    title: 'Meetings',
     description: 'Sacrament meeting agendas for the Lakeview 9th Ward.',
 };
 
